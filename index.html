@@ -570,8 +570,20 @@ footer{
 .nav-ic{color:var(--ink)!important;flex:0 0 auto}.nav-right{flex-shrink:0}.nav-inner{max-width:100%;padding-left:16px;padding-right:16px;box-sizing:border-box}@media(max-width:1200px){.nav-menu{display:none}}
 .nav-ic i{font-size:18px;line-height:1}
 </style>
-</head>
-<body>
+<style>
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff5fa2,#a259ff,#1abcfe);z-index:9999;width:0}
+.marquee{overflow:hidden;background:#111;color:#ffb7d5;padding:10px 0;font-weight:700;letter-spacing:2px;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 18s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pcard{transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.pcard:hover{box-shadow:0 24px 60px rgba(255,95,162,.35)}
+.spark{position:fixed;pointer-events:none;z-index:9998;color:#ff5fa2;animation:sp 900ms forwards}
+@keyframes sp{to{transform:translateY(-40px) rotate(90deg);opacity:0}}
+.openwork{display:inline-flex;gap:8px;align-items:center;background:#111;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px}
+.openwork i{width:9px;height:9px;border-radius:50%;background:#2ee66b;animation:pulse 1.4s infinite}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+</style></head>
+<body><div id="progress"></div>
 
 <!-- NAV -->
 <nav class="nav">
@@ -734,7 +746,7 @@ footer{
 </section>
 
 
-<!-- PLAYGROUND -->
+<div class="marquee"><div>UX/UI ✦ PRODUCT DESIGN ✦ AI DESIGNER ✦ DESIGN SYSTEMS ✦ FLINZPA STUDIO ✦ UX/UI ✦ PRODUCT DESIGN ✦ AI DESIGNER ✦ DESIGN SYSTEMS ✦ FLINZPA STUDIO ✦&nbsp;</div></div><!-- PLAYGROUND -->
 <section class="playground" id="playground">
   <div class="playground-inner">
     <div class="playground-card reveal">
@@ -1218,5 +1230,9 @@ if (pgBD) {
     }
   });
 })();
+</script><script>
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+document.querySelectorAll('.pcard').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+let last=0;addEventListener('mousemove',e=>{if(Date.now()-last<90)return;last=Date.now();const s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)});
 </script></body>
 </html>
